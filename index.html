@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FileSure — Company Search</title>
+<meta name="description" content="Search 600 companies by name, previous name or CIN — even with a spelling mistake. Filter by state and status, and download the list as CSV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236366f1'/><text x='50' y='68' font-size='58' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>F</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#" aria-label="FileSure home">
+    <span class="brand-mark">F</span>
+    <span class="brand-name">FileSure</span>
+    <span class="brand-tag">Company Intelligence</span>
+  </a>
+  <nav class="topnav" aria-label="Main">
+    <a href="#search">Search</a>
+    <a href="#results-section">Companies</a>
+    <button type="button" id="download-all" class="btn btn-ghost">Download all 600 (CSV)</button>
+  </nav>
+</header>
+
+<section class="hero" id="search">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="eyebrow">Official records, made findable</p>
+    <h1>Find the right company.<br><span class="grad">Even when you don't know its exact name.</span></h1>
+    <p class="lede">Search 600 companies by name, previous name or CIN — spelling mistakes included.
+      Built for CAs, lawyers and business owners who need the <em>right</em> company, not a similar one.</p>
+
+    <div class="search-wrap">
+      <label class="sr-only" for="search-input">Search companies by name, previous name or CIN</label>
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+      </svg>
+      <input id="search-input" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Try a company name, an old name, or a CIN…">
+      <kbd aria-hidden="true">Ctrl K</kbd>
+      <div id="suggestions" class="suggestions" hidden></div>
+    </div>
+    <p id="query-notice" class="notice" hidden></p>
+    <div id="example-chips" class="chips" aria-label="Example searches"></div>
+    <div id="stats" class="stats" aria-label="Dataset summary"></div>
+  </div>
+</section>
+
+<main class="layout" id="results-section">
+  <aside class="filters" aria-label="Filters">
+    <div class="filters-head">
+      <h2>Filter</h2>
+      <button type="button" id="clear-filters" class="btn btn-small">Clear all</button>
+    </div>
+    <details open>
+      <summary>Status</summary>
+      <div id="status-filter" class="check-list"></div>
+    </details>
+    <details open>
+      <summary>State</summary>
+      <div id="state-filter" class="check-list scroll"></div>
+    </details>
+    <div class="filter-note">
+      <strong>Near-twins?</strong> Companies with almost identical names show their CIN,
+      state, city, status and incorporation date side by side, so you can tell them apart.
+    </div>
+  </aside>
+
+  <section class="results-area" aria-live="polite">
+    <div class="results-head">
+      <p id="result-count" class="result-count">Loading companies…</p>
+      <div class="results-actions">
+        <label class="sort-label">Sort
+          <select id="sort">
+            <option value="relevance">Best match</option>
+            <option value="name">Name A–Z</option>
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        </label>
+        <button type="button" id="download-results" class="btn btn-primary">Download results (CSV)</button>
+      </div>
+    </div>
+
+    <div id="empty-state" class="empty" hidden>
+      <div class="empty-icon" aria-hidden="true">⌕</div>
+      <h2>No companies found</h2>
+      <p id="empty-text"></p>
+      <button type="button" id="empty-clear" class="btn btn-primary">Clear search &amp; filters</button>
+    </div>
+
+    <div id="results" class="results"></div>
+    <button type="button" id="load-more" class="btn btn-ghost load-more" hidden>Show more</button>
+  </section>
+</main>
+
+<footer>
+  <p><strong>FileSure</strong> · Company search demonstration.
+     The 600 companies on this page are fictional sample data created for this project —
+     they are not real MCA records.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
